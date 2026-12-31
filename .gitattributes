@@ -1,0 +1,4 @@
+# Keep imported Unity packages separate from the game scripts in language statistics.
+"Assets/TextMesh Pro/**" linguist-vendored
+"Assets/Medieval Village Building Pack/**" linguist-vendored
+Assets/StarterAssets/** linguist-vendored

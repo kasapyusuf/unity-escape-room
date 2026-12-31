@@ -58,3 +58,5 @@ sysinfo.txt
 # Crashlytics generated file
 crashlytics-build.properties
 
+# Per-user Unity editor layouts, local paths and preferences
+/[Uu]ser[Ss]ettings/

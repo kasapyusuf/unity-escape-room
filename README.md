@@ -18,15 +18,20 @@ Yaklaşık üç dakikan var. Açılış mektubunu oku, odayı birinci şahıs ba
 | Fare · Mouse | Etrafa bak | Look around |
 | Sol Shift · Left Shift | Koş | Sprint |
 | Boşluk · Space | Mektubu kapat / zıpla | Dismiss the letter / jump |
+| Enter / Numpad Enter | Kasaya girdiğin şifreyi dene | Submit the safe code |
 | Esc | İpucu veya kasa panelini kapat | Close a clue or safe panel |
 
-İpuçlarını görmek için nesnelere doğru yürü. Bu prototipte kasaya temas ettiğinde şifre girilmeden de iki saniye sonra bitiş sahnesi açılabiliyor.
+Nesnelere yaklaşarak üç soruyu bul. İlk cevabı saat cinsinden düşün. Cevapları soru numarasına göre yan yana yazınca üç basamaklı şifreyi elde edersin.
+
+Kasaya yaklaşınca giriş alanı açılır. Hareket ve kamera kontrolü durur, geri sayım devam eder. Şifreyi yazıp **Enter** tuşuna bas. Yanlış cevapta tekrar deneyebilir veya **Esc** ile odada dolaşmaya dönebilirsin.
 
 ## English
 
 A first-person escape room built for the Oyun ve Uygulama Akademisi Game Jam. You have about three minutes to explore the room, find three logic puzzles and work out the safe combination. Walk up to objects to reveal clues. Running out of time returns you to the menu.
 
-Add the repository root to Unity Hub, open it with **Unity 2021.3.15f1**, and wait for the initial import. Open [Start.unity](Assets/Scenes/Start.unity), press **Play**, then choose **Start**. In this prototype, touching the safe can trigger the ending after two seconds even without a code.
+Add the repository root to Unity Hub, open it with **Unity 2021.3.15f1**, and wait for the initial import. Open [Start.unity](Assets/Scenes/Start.unity), press **Play**, then choose **Start**.
+
+Answer the first question in hours. Put the three answers together in question order. Walk up to the safe, type the three digits and press **Enter**. The timer keeps running while movement and mouse look are suspended. A wrong code lets you retry. Press **Esc** to return to the room.
 
 ## Kaynaklar · Project guide
 
@@ -36,3 +41,18 @@ Add the repository root to Unity Hub, open it with **Unity 2021.3.15f1**, and wa
 - [Şifre kontrolü · Safe code check](Assets/Scripts/Kasa.cs)
 - [Ekip · Credits](Assets/Scenes/Start.unity) — **About Us**
 - [Varlık kaynakları · Asset references](Assets%27%20Links.docx)
+
+
+## Kontrol · Verification
+
+Depo kökünde Python 3 ile `python3 tests/check_room.py` komutunu çalıştır. Bu kontrol sahne bağlantılarını ve kaynak kodundaki geçiş koşullarını inceler. Oynanışı doğrulamak için Unity’de aşağıdaki adımları uygula.
+
+Run `python3 tests/check_room.py` from the repository root with Python 3. It checks scene references and source-level transition guards. Verify the following in Unity Play Mode.
+
+| Deneme · Test | Beklenen davranış · Expected result |
+| --- | --- |
+| Kasaya yaslan ve bekle · Hold movement against the safe for 3 seconds | Giriş alanı açık kalır · The field stays open and the timer keeps counting down. |
+| Yanlış şifre · Incorrect code + Enter | Alan temizlenir · The field clears and accepts a retry without a mouse click. |
+| Esc | Panel kapanır · Mouse look and movement resume. Release the movement key before approaching again. |
+| Doğru şifre · Correct code | Bitiş sahnesi açılır · Both Enter keys should reach GameOver, tested on separate runs. |
+| Süre dolumu · Timeout with the safe open | Menü bir kez yüklenir · Start loads once with the cursor available. |

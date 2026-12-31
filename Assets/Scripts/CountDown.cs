@@ -1,81 +1,61 @@
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
-using UnityEngine.UI;
 using TMPro;
+using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class CountDown : MonoBehaviour
 {
-    [SerializeField]
-    private float timeValue = 181f;
-    [SerializeField]
-    private AudioClip clockClip, bellClip;
-
-    private bool clockPlaying = true;
-    private bool bellPlaying = true;
-
+    [SerializeField] private float timeValue = 181f;
+    [SerializeField] private AudioClip clockClip, bellClip;
     public TextMeshProUGUI timeText;
 
-    AudioSource[] _audios = new AudioSource[2];
+    private AudioSource source;
+    private bool clockPlayed, bellPlayed, finished;
 
-    private void Start()
+    private void Awake()
     {
-        _audios= gameObject.GetComponents<AudioSource>();
+        source = GetComponent<AudioSource>();
     }
 
     private void Update()
     {
-        TimeandSound();
-        DisplayTime(timeValue);      
+        if (finished) return;
+
+        timeValue = Mathf.Max(0f, timeValue - Time.deltaTime);
+        int remaining = Mathf.FloorToInt(timeValue);
+        if (timeText != null)
+            timeText.text = $"{remaining / 60:00}:{remaining % 60:00}";
+
+        if (timeValue <= 0f)
+        {
+            EndGame();
+            return;
+        }
+
+        if (timeValue < 1f && !bellPlayed)
+        {
+            bellPlayed = true;
+            if (source != null && bellClip != null) source.PlayOneShot(bellClip);
+        }
+        else if (timeValue >= 1f && timeValue <= 11f && !clockPlayed)
+        {
+            clockPlayed = true;
+            if (source != null && clockClip != null) source.PlayOneShot(clockClip);
+        }
     }
 
-    void TimeandSound()
+    // The safe and the timer must not request two scene changes in one frame.
+    public bool TryFinish()
     {
-        if (timeValue > 0)
-        {
-            timeValue -= Time.deltaTime;
-
-            if (timeValue <= 11 && timeValue >= 1 && clockPlaying)
-            {
-                _audios[0].PlayOneShot(clockClip);
-                clockPlaying = false;
-            }
-            else if (timeValue < 1 && timeValue > 0 && bellPlaying)
-            {
-                _audios[0].PlayOneShot(bellClip);
-                bellPlaying = false;
-            }
-        }
-        else
-        {
-            timeValue = 0;
-            clockPlaying = true;
-            bellPlaying = true;
-        }
+        if (finished) return false;
+        finished = true;
+        return true;
     }
 
-    void DisplayTime(float timeToDisplay)
-    {
-        if (timeToDisplay < 0)
-        {
-            timeToDisplay = 0;
-            Invoke("EndGame", 1f);          
-        }
-
-        float minutes = Mathf.FloorToInt(timeToDisplay / 60);
-        float seconds = Mathf.FloorToInt(timeToDisplay % 60);
-
-        timeText.text = string.Format("{00:00}:{01:00}", minutes, seconds);
-    }
-
-    //Kaybetme gibi bir sahne daha yapýlýrsa o sahneye de atýlabilir.
     public void EndGame()
     {
+        if (!TryFinish()) return;
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
         SceneManager.LoadScene("Start");
     }
-
-
-
-
 }

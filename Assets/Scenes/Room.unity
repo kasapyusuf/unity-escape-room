@@ -482,9 +482,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "2) At\u0131l shared a pizza with his 3 friends. He divided the pizza into
-    8 slices and each of his friends shared an equal amount of pizza. How many slices
-    of pizza should At\u0131l eat?"
+  m_Text: 2) A pizza has 8 slices. Two friends eat 2 each. I eat one. How many slices remain?
 --- !u!222 &483612076
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -830,9 +828,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: 3) Tolgay shares 6 apples with his 2 friends. The apple slices must be
-    equal in size and all of them must be use all slices. How many slices should
-    Tolgay divide the apples into?
+  m_Text: 3) Ten apple trees stand in a row. I put a basket in each gap. How many baskets did I use?
 --- !u!222 &665593342
 CanvasRenderer:
   m_ObjectHideFlags: 0

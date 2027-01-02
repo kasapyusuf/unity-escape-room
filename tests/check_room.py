@@ -19,6 +19,56 @@ def ref(block, name):
 
 
 class RoomChecks(unittest.TestCase):
+    def test_editor_and_offline_defaults(self):
+        settings = ROOT / 'ProjectSettings'
+        editor = (settings / 'ProjectVersion.txt').read_text().splitlines()
+        # The last public 2021.3 patch fixes CVE-2025-59489. Review on migration.
+        self.assertEqual(editor, [
+            'm_EditorVersion: 2021.3.45f2',
+            'm_EditorVersionWithRevision: 2021.3.45f2 (88f88f591b2e)',
+        ])
+        player = (settings / 'ProjectSettings.asset').read_text()
+        for flag in ['submitAnalytics', 'ForceInternetPermission', 'allowUnsafeCode']:
+            self.assertRegex(player, rf'(?m)^  {flag}: 0$')
+        for field in ['cloudProjectId', 'organizationId', 'AndroidKeystoreName', 'AndroidKeyaliasName']:
+            self.assertRegex(player, rf'(?m)^  {field}: *$')
+        connect = (settings / 'UnityConnectSettings.asset').read_text()
+        self.assertNotRegex(connect, r'm_(?:Enabled|InitializeOnStartup|CaptureEditorExceptions): 1')
+
+    def test_asset_credits_do_not_expose_editor_identity(self):
+        from xml.etree import ElementTree
+        from zipfile import ZipFile
+        with ZipFile(ROOT / "Assets' Links.docx") as document:
+            props = ElementTree.fromstring(document.read('docProps/core.xml'))
+            for field in props:
+                if field.tag.endswith(('}creator', '}lastModifiedBy')):
+                    self.assertFalse((field.text or '').strip())
+            links = ElementTree.fromstring(document.read('word/_rels/document.xml.rels'))
+            external = [r.get('Target') for r in links if r.get('TargetMode') == 'External']
+            self.assertGreaterEqual(len(external), 17)
+            self.assertTrue(all(url.startswith('https://') for url in external))
+
+    def test_asset_export_metadata(self):
+        for path in (ROOT / 'Assets').rglob('*'):
+            if path.suffix.lower() == '.fbx':
+                self.assertNotRegex(path.read_bytes(), rb'(?i)(?:[a-z]:[\\/]|/)Users[\\/][^\\/\x00]+[\\/]', str(path))
+            elif path.suffix.lower() == '.png':
+                # Read only the PNG text chunks, not compressed pixel data.
+                with path.open('rb') as stream:
+                    self.assertEqual(stream.read(8), b'\x89PNG\r\n\x1a\n')
+                    while True:
+                        header = stream.read(8)
+                        self.assertEqual(len(header), 8)
+                        size = int.from_bytes(header[:4], 'big')
+                        kind = header[4:]
+                        if kind == b'IEND':
+                            break
+                        if kind in (b'iTXt', b'tEXt'):
+                            self.assertNotRegex(stream.read(size), rb'(?i)(?:^Author\x00|:Author\b)', str(path))
+                        else:
+                            stream.seek(size, 1)
+                        stream.seek(4, 1)
+
     def test_safe_field_and_collision_target(self):
         safe = next(block for block in BLOCKS.values() if '  sifreGirdisi:' in block)
         target = ref(safe, 'm_GameObject')

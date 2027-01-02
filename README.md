@@ -1,6 +1,6 @@
 # Odadan kaçış · Escape room
 
-**Oyun ve Uygulama Akademisi Game Jam · Unity 2021.3.15f1 · C#**
+**Oyun ve Uygulama Akademisi Game Jam · Unity 2021.3.45f2 · C#**
 
 Yaklaşık üç dakikan var. Açılış mektubunu oku, odayı birinci şahıs bakış açısıyla araştır ve kasanın şifresi için üç İngilizce mantık sorusunun izini sür. Süre dolarsa başlangıç menüsüne dönersin.
 
@@ -9,6 +9,8 @@ Yaklaşık üç dakikan var. Açılış mektubunu oku, odayı birinci şahıs ba
 1. Depoyu indir. Unity Hub’da `Assets`, `Packages` ve `ProjectSettings` klasörlerini içeren kök dizini ekle.
 2. Projeyi [kayıtlı Unity sürümü](ProjectSettings/ProjectVersion.txt) ile aç ve paketlerin yüklenmesini bekle.
 3. [Start.unity](Assets/Scenes/Start.unity) sahnesini aç. Editörde **Play**, ardından oyun menüsünde **Start** düğmesine bas.
+
+Bu arşiv projesi [CVE-2025-59489 için düzeltme içeren 2021.3.45f2 sürümünü](https://unity.com/releases/editor/whats-new/2021.3.45f2) hedefler. Sürüm dosyasını değiştirmek önceden derlenmiş oyunları güncellemez. Yeni dağıtımlar için [Unity güvenlik duyurularını](https://unity.com/security) kontrol et, desteklenen ve güncel bir sürümde yeniden derle ve oynanışı test et.
 
 ## Kontroller · Controls
 
@@ -29,7 +31,9 @@ Kasaya yaklaşınca giriş alanı açılır. Hareket ve kamera kontrolü durur, 
 
 A first-person escape room built for the Oyun ve Uygulama Akademisi Game Jam. You have about three minutes to explore the room, find three logic puzzles and work out the safe combination. Walk up to objects to reveal clues. Running out of time returns you to the menu.
 
-Add the repository root to Unity Hub, open it with **Unity 2021.3.15f1**, and wait for the initial import. Open [Start.unity](Assets/Scenes/Start.unity), press **Play**, then choose **Start**.
+Add the repository root to Unity Hub, open it with **Unity 2021.3.45f2**, and wait for the initial import. Open [Start.unity](Assets/Scenes/Start.unity), press **Play**, then choose **Start**.
+
+This archived project targets [the 2021.3 patch for CVE-2025-59489](https://unity.com/releases/editor/whats-new/2021.3.45f2). Changing the version file does not update existing binaries. Before distributing a build, review the [Unity advisories](https://unity.com/security), rebuild with a supported, up-to-date editor and test the game.
 
 Answer the first question in hours. Put the three answers together in question order. Walk up to the safe, type the three digits and press **Enter**. The timer keeps running while movement and mouse look are suspended. A wrong code lets you retry. Press **Esc** to return to the room.
 
